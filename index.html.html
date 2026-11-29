@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melvin Ezekiel Catacutan | Personal Website</title>
+
+<style>
+:root {
+    --blue: #38bdf8;
+    --light-blue: #a5e4ff;
+    --dark: #071a35;
+    --card: rgba(15,43,78,.88);
+    --white: #f4f9ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--white);
+    background: linear-gradient(
+        -45deg,
+        #06152c,
+        #0b2c50,
+        #075985,
+        #102e55,
+        #071a35
+    );
+    background-size: 400% 400%;
+    animation: backgroundMove 12s ease infinite;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 100%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 0%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* MOVING BACKGROUND ORBS */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(65px);
+    opacity: .22;
+}
+
+body::before {
+    background: #38bdf8;
+    top: -150px;
+    left: -150px;
+    animation: floatingOrb 13s ease-in-out infinite alternate;
+}
+
+body::after {
+    background: #2563eb;
+    bottom: -180px;
+    right: -150px;
+    animation: floatingOrb 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatingOrb {
+    0% {
+        transform: translate(0,0) scale(.9);
+    }
+    50% {
+        transform: translate(180px,120px) scale(1.2);
+    }
+    100% {
+        transform: translate(70px,-100px) scale(1);
+    }
+}
+
+/* NAVIGATION */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 19px 15px;
+    text-align: center;
+    background: rgba(4,19,40,.92);
+    border-bottom: 1px solid rgba(56,189,248,.2);
+    backdrop-filter: blur(14px);
+}
+
+nav a {
+    display: inline-block;
+    color: #dff5ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0 13px;
+    transition: .3s ease;
+}
+
+nav a:hover {
+    color: var(--blue);
+    transform: translateY(-3px);
+}
+
+/* HERO */
+header {
+    min-height: 480px;
+    padding: 110px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+header h1 {
+    max-width: 950px;
+    font-size: clamp(36px,6vw,65px);
+    line-height: 1.15;
+    background: linear-gradient(90deg,#fff,#7dd3fc,#38bdf8,#fff);
+    background-size: 250%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: titleFlow 5s linear infinite;
+}
+
+@keyframes titleFlow {
+    to { background-position: 250% center; }
+}
+
+header p {
+    margin-top: 20px;
+    font-size: 19px;
+    color: #dbeafe;
+    line-height: 1.6;
+}
+
+.hero-tag {
+    margin-bottom: 20px;
+    padding: 9px 17px;
+    color: var(--light-blue);
+    border: 1px solid #38bdf866;
+    background: #0c3155;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.section-title {
+    color: var(--light-blue);
+    font-size: clamp(27px,4vw,38px);
+    margin-bottom: 35px;
+}
+
+/* ABOUT */
+.about-box {
+    max-width: 950px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    text-align: left;
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid #38bdf844;
+    border-radius: 22px;
+    transition: .35s;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+    box-shadow: 0 15px 35px #0004;
+}
+
+.about-box img {
+    width: 210px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 17px;
+    border: 2px solid var(--blue);
+}
+
+.about-text h3 {
+    color: var(--light-blue);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: #dbeafe;
+    line-height: 1.9;
+}
+
+/* PERSONAL DETAILS */
+.personal-details {
+    max-width: 950px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    text-align: left;
+}
+
+.detail-item {
+    padding: 22px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid #38bdf844;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.detail-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+    box-shadow: 0 12px 28px #0004;
+}
+
+.detail-item span {
+    display: block;
+    color: var(--light-blue);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.detail-item p {
+    color: #f4f9ff;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* CARDS */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    min-height: 245px;
+    padding: 28px 23px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(145deg,#153b65ee,#0b2443ee);
+    border: 1px solid #38bdf844;
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: -65px;
+    right: -55px;
+    border-radius: 50%;
+    background: #38bdf81a;
+    transition: .4s;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.025);
+    border-color: var(--blue);
+    box-shadow: 0 14px 30px #0005;
+}
+
+.card:hover::before {
+    transform: scale(2);
+}
+
+.card-icon {
+    display: inline-block;
+    font-size: 40px;
+    margin-bottom: 18px;
+    transition: .35s;
+}
+
+.card:hover .card-icon {
+    transform: rotate(12deg) scale(1.2);
+}
+
+.card h3 {
+    color: var(--light-blue);
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    position: relative;
+    z-index: 1;
+    color: #dbeafe;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* EDITABLE NOTE */
+.edit-note {
+    margin-top: 20px;
+    color: #a5d9f5;
+    font-size: 12px;
+}
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.media-card {
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid #38bdf844;
+    border-radius: 20px;
+    transition: .35s;
+}
+
+.media-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+    box-shadow: 0 12px 30px #0005;
+}
+
+.media-card h3 {
+    color: var(--light-blue);
+    margin-bottom: 17px;
+}
+
+.media-card img,
+.media-card video {
+    width: 100%;
+    border-radius: 13px;
+    object-fit: cover;
+}
+
+.media-card img {
+    aspect-ratio: 4/3;
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* EVERY NATION CAMPUS */
+.enc-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    background: linear-gradient(135deg,#0b3156,#102e55);
+    border: 1px solid #38bdf866;
+    border-radius: 22px;
+    line-height: 1.9;
+}
+
+.enc-box h3 {
+    color: var(--light-blue);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.enc-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.enc-values div {
+    padding: 18px;
+    border: 1px solid #38bdf844;
+    border-radius: 14px;
+    background: #071a35;
+    transition: .3s;
+}
+
+.enc-values div:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+/* ENC PHOTO GALLERY */
+.enc-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.enc-photo {
+    overflow: hidden;
+    border: 1px solid #38bdf866;
+    border-radius: 16px;
+    background: #071a35;
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.enc-photo:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+    box-shadow: 0 12px 28px #0005;
+}
+
+/* SHOW THE COMPLETE ENC PHOTO — NO CROPPING */
+.enc-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    object-position: center;
+    aspect-ratio: auto;
+    background: #071a35;
+    transition: transform .45s ease;
+}
+
+.enc-photo:hover img {
+    transform: scale(1.015);
+}
+
+@media(max-width:600px) {
+    .enc-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .enc-photo img {
+        max-height: none;
+    }
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    background: rgba(3,15,32,.9);
+    border-top: 1px solid #38bdf833;
+    color: #c7e8fa;
+    line-height: 1.8;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FLOATING FIDGET */
+#floatingFidget {
+    position: fixed;
+    left: 40px;
+    top: 150px;
+    width: 76px;
+    height: 76px;
+    z-index: 9999;
+    border: 3px solid #bae6fd;
+    border-radius: 22px;
+    background: linear-gradient(145deg,#38bdf8,#0284c7);
+    box-shadow: 0 6px 0 #075985;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    will-change: left,top;
+    transition: background .2s,box-shadow .2s;
+}
+
+#floatingFidget:active {
+    cursor: grabbing;
+}
+
+#fidgetIcon {
+    font-size: 38px;
+    color: white;
+    display: inline-block;
+    pointer-events: none;
+    animation: fidgetSpin 4s linear infinite;
+}
+
+@keyframes fidgetSpin {
+    to { transform: rotate(360deg); }
+}
+
+#floatingFidget::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 2px dashed #7dd3fc;
+    border-radius: 27px;
+    pointer-events: none;
+    animation: ringSpin 8s linear infinite;
+}
+
+@keyframes ringSpin {
+    to { transform: rotate(360deg); }
+}
+
+#floatingFidget:hover {
+    background: linear-gradient(145deg,#7dd3fc,#0369a1);
+    box-shadow: 0 9px 0 #075985;
+}
+
+#floatingFidget:hover #fidgetIcon {
+    animation-duration: .6s;
+}
+
+#floatingFidget.burst #fidgetIcon {
+    animation-duration: .2s;
+}
+
+#floatingFidget.burst {
+    background: linear-gradient(145deg,#a5e4ff,#0284c7);
+}
+
+#fidgetLabel {
+    position: fixed;
+    z-index: 9998;
+    left: 20px;
+    top: 20px;
+    padding: 10px 15px;
+    background: #102e55;
+    color: white;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+}
+
+#floatingFidget:hover + #fidgetLabel {
+    opacity: 1;
+}
+
+/* RESPONSIVE */
+@media(max-width:750px) {
+    nav a {
+        margin: 7px;
+        font-size: 12px;
+    }
+
+    header {
+        padding: 90px 20px;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+    .about-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-box img {
+        width: 190px;
+        height: 210px;
+    }
+
+    .enc-box {
+        padding: 22px;
+    }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     🎨 MEDIA FILE GUIDE — QUICK SEARCH IN YOUR CODE
+     🖼️ PROFILE PHOTO: f3d9ddb9-2c20-4249-85a3-a66b01d39287.jpg
+     🖼️ GALLERY PHOTO: b8910d8e-3b04-451a-a22f-5591e9ce38cb.jpg
+     🎵 AUDIO FILE: La Campanella (1).mp3
+     🎬 VIDEO FILE: f2ed71d9-18c3-4301-9ee1-977ae3227a24 (1).mp4
+     📸 ENC PHOTO 1: enc1.jpg
+     📸 ENC PHOTO 2: enc2.jpg
+     📸 ENC PHOTO 3: enc3.jpg
+     📸 ENC PHOTO 4: enc4.jpg
+     Tip: Press CTRL + F and search for the emoji or filename.
+===================================================== -->
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#details">Details</a>
+    <a href="#routine">Routine</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#enc">ENC</a>
+</nav>
+
+<!-- HERO -->
+<header id="home">
+    <div class="hero-tag">GRADE 10 EMERALD</div>
+    <h1>Welcome to My Multimedia Webpage</h1>
+    <p>Hi, I am Melvin Ezekiel Catacutan!</p>
+    <p>Growing in Faith. Living with Purpose.</p>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-box">
+        <!-- 🖼️ PROFILE PHOTO -->
+        <img
+            src="f3d9ddb9-2c20-4249-85a3-a66b01d39287.jpg"
+            alt="Melvin's profile picture"
+        >
+
+        <div class="about-text">
+            <h3>Melvin Ezekiel Catacutan</h3>
+            <p>
+                Hello! My name is Melvin Ezekiel Catacutan.
+                I am a student of Don Bosco High School,
+                currently part of Grade 10 Emerald.
+                I enjoy learning new things, exploring
+                technology, and developing my skills.
+                I am also part of Every Nation Campus,
+                where I value faith, community, and growth.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- PERSONAL DETAILS -->
+<section id="details" class="reveal">
+    <h2 class="section-title">My Personal Information</h2>
+
+    <div class="personal-details">
+        <div class="detail-item">
+            <span>Full Name</span>
+            <p>Melvin Ezekiel Catacutan</p>
+        </div>
+
+        <div class="detail-item">
+            <span>Birthday</span>
+            <p>September 02, 2010</p>
+        </div>
+
+        <div class="detail-item">
+            <span>Contact Number</span>
+            <p>09928318145</p>
+        </div>
+
+        <div class="detail-item">
+            <span>Email Address</span>
+            <p>melvs.zekiel@gmail.com</p>
+        </div>
+
+        <div class="detail-item">
+            <span>School</span>
+            <p>Don Bosco High School</p>
+        </div>
+
+        <div class="detail-item">
+            <span>Grade & Section</span>
+            <p>Grade 10 Emerald</p>
+        </div>
+
+        <div class="detail-item">
+            <span>Location</span>
+            <p>Parañaque City</p>
+        </div>
+
+        <div class="detail-item">
+            <span>Organization</span>
+            <p>Every Nation Campus</p>
+        </div>
+    </div>
+
+    <p class="edit-note">
+        Replace the bracketed text with details you are comfortable sharing.
+        Avoid posting your full home address or private contact information publicly.
+    </p>
+</section>
+
+<!-- DAILY ROUTINE -->
+<section id="routine" class="reveal">
+    <h2 class="section-title">My Daily Routine</h2>
+
+    <div class="card-container">
+        <div class="card">
+            <span class="card-icon">🌅</span>
+            <h3>Morning Routine</h3>
+            <p><strong>4:30 AM - 5:30 AM</strong></p>
+            <p>
+                Wake up, take a bath, eat breakfast,
+                and prepare for school.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">🏫</span>
+            <h3>School Time</h3>
+            <p><strong>6:00 AM - 12:00 PM</strong></p>
+            <p>
+                Attend classes, participate in school
+                activities, and learn new things.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">📚</span>
+            <h3>Afternoon Routine</h3>
+            <p><strong>12:00 PM - 6:00 PM</strong></p>
+            <p>
+                Have lunch, rest, complete assignments,
+                study, and enjoy free time.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">🌙</span>
+            <h3>Evening Routine</h3>
+            <p><strong>6:00 PM - 10:00 PM</strong></p>
+            <p>
+                Spend time with family, prepare for
+                tomorrow, relax, and get enough sleep.
+            </p>
+        </div>
+    </div>
+
+    <p class="edit-note">
+        Sample activities and times outside school hours.
+        Customize them to match your actual schedule.
+    </p>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies" class="reveal">
+    <h2 class="section-title">My Hobbies & Interests</h2>
+
+    <div class="card-container">
+        <div class="card">
+            <span class="card-icon">💻</span>
+            <h3>Technology</h3>
+            <p>
+                Exploring computers, coding,
+                and modern technology.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">🎵</span>
+            <h3>Listening to Music</h3>
+            <p>
+                Enjoying different kinds of music
+                during my free time.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">🎮</span>
+            <h3>Gaming</h3>
+            <p>
+                Playing games for entertainment
+                and relaxation.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">📖</span>
+            <h3>Learning</h3>
+            <p>
+                Discovering new information,
+                ideas, and useful skills.
+            </p>
+        </div>
+    </div>
+
+    <p class="edit-note">
+        These are sample interests. You can customize them.
+    </p>
+</section>
+
+<!-- MULTIMEDIA GALLERY -->
+<section id="gallery" class="reveal">
+    <h2 class="section-title">My Multimedia Gallery</h2>
+
+    <div class="gallery-grid">
+        <div class="media-card">
+            <h3>My Favorite Picture</h3>
+
+            <!-- 🖼️ GALLERY PHOTO -->
+            <img
+                src="9e058d2d-ec32-4504-ae7b-9096c847cd20.jpeg"
+                alt="My gallery picture"
+            >
+        </div>
+
+        <div class="media-card">
+            <h3>My Favorite Audio</h3>
+
+            <!-- 🎵 AUDIO FILE -->
+            <audio controls>
+                <source src="La Campanella (1).mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </div>
+
+        <div class="media-card">
+            <h3>My Favorite Video</h3>
+
+            <!-- 🎬 VIDEO FILE -->
+            <video controls>
+                <source src="f2ed71d9-18c3-4301-9ee1-977ae3227a24 (1).mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
+    </div>
+</section>
+
+<!-- EVERY NATION CAMPUS -->
+<section id="enc" class="reveal">
+    <h2 class="section-title">Every Nation Campus</h2>
+
+    <div class="enc-box">
+
+        <h3>Faith. Community. Growth.</h3>
+
+        <p>
+            Being part of Every Nation Campus is an
+            opportunity to grow in faith, build meaningful
+            relationships, and discover how to live with
+            purpose. It encourages students to know God,
+            make Him known, and make a difference in their
+            schools and communities.
+        </p>
+
+        <!-- WHAT IS ENC -->
+        <div style="margin-top: 35px; text-align: left;">
+            <h3>What is Every Nation Campus?</h3>
+
+            <p>
+                Every Nation Campus (ENC) is the campus ministry
+                of Every Nation, a global Christian organization.
+                It exists to reach students with the Gospel of Jesus
+                Christ, help them build a strong foundation in their
+                faith, and equip them to make a positive difference
+                in their schools and communities.
+            </p>
+
+            <p style="margin-top: 15px;">
+                ENC believes that changing the world starts with
+                changing the campus. Through discipleship,
+                leadership development, Christian community, and
+                sharing the Gospel, students are encouraged to
+                follow Jesus and help others grow in faith.
+            </p>
+        </div>
+
+        <div style="margin-top: 22px;">
+            <a href="https://everynationcampus.org/"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="display: inline-block; padding: 12px 22px; color: #071a35;
+                      background: #a5e4ff; border-radius: 30px; text-decoration: none;
+                      font-weight: bold; transition: .3s;">
+                Visit the Official Every Nation Campus Website ↗
+            </a>
+        </div>
+
+        <!-- MISSION AND PURPOSE -->
+        <div style="margin-top: 35px; text-align: left;">
+            <h3>Our Mission and Purpose</h3>
+
+            <p>
+                Every Nation Campus seeks to empower the next
+                generation through L.I.F.E.: Leadership, Integrity,
+                Faith, and Excellence. It works with families and
+                schools to help students grow as responsible leaders,
+                develop good character, strengthen their relationship
+                with God, and pursue excellence in their studies and
+                everyday lives.
+            </p>
+        </div>
+
+        <!-- RESEARCH: ENC AND DEPED CONNECTION -->
+        <div style="margin-top: 35px; text-align: left;">
+            <h3>ENC and Its Connection with DepEd</h3>
+
+            <p>
+                Every Nation Campus is a Christian campus ministry, not a government
+                department or a school accreditation body. However, official DepEd
+                records show that ENC activities have been acknowledged through
+                local school-division communications.
+            </p>
+
+            <p style="margin-top: 15px;">
+                For example, the Schools Division Office of Muntinlupa issued
+                <strong>Advisory No. 012, s. 2024</strong>, dated January 25, 2024,
+                concerning the “Every Nation Campus: Three Part Event.” The advisory
+                circulated an ENC-Alabang letter for the information and guidance
+                of concerned schools. It also reminded participating schools to
+                follow DepEd policies, including the no-disruption-of-classes rule
+                and the no-collection/no-selling-of-tickets policy.
+            </p>
+
+            <p style="margin-top: 15px;">
+                DepEd Order No. 40, s. 2015, titled “Guidelines on K to 12 Partnerships,”
+                also explains how DepEd offices and schools may work with different
+                partners, including faith-based organizations. Such partnerships
+                are handled through the appropriate school or DepEd office processes
+                and formal agreements when required.
+            </p>
+
+            <p style="margin-top: 15px;">
+                <strong>What this means:</strong> These records provide an example
+                of ENC being included in a local DepEd school-division advisory and
+                show that DepEd has a framework for working with faith-based partners.
+                They do not mean that Every Nation Campus is itself a DepEd agency,
+                nor do they establish a blanket nationwide endorsement or accreditation
+                of ENC. Specific activities and partnerships remain subject to the
+                approval and policies of the relevant school or DepEd office.
+            </p>
+
+            <div style="margin-top: 20px; padding: 18px; background: #071a35;
+                        border: 1px solid #38bdf844; border-radius: 14px;">
+
+                <h4 style="color: var(--light-blue); margin-bottom: 12px;">
+                    Research Sources
+                </h4>
+
+                <p style="margin-bottom: 10px;">
+                    <strong>1. DepEd Muntinlupa — Advisory No. 012, s. 2024</strong><br>
+                    <a href="https://deped-muntinlupa.com/wp-content/uploads/2024/01/AD-2024-012.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       style="color: #7dd3fc; text-decoration: underline;">
+                        Read the official advisory about the ENC: Three Part Event ↗
+                    </a>
+                </p>
+
+                <p style="margin-bottom: 10px;">
+                    <strong>2. Department of Education — DepEd Order No. 40, s. 2015</strong><br>
+                    <a href="https://www.deped.gov.ph/2015/08/28/do-40-s-2015-guidelines-on-k-to-12-partnerships/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       style="color: #7dd3fc; text-decoration: underline;">
+                        Read the Guidelines on K to 12 Partnerships ↗
+                    </a>
+                </p>
+
+                <p>
+                    <strong>3. Every Nation Campus — Official Website</strong><br>
+                    <a href="https://everynationcampus.org/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       style="color: #7dd3fc; text-decoration: underline;">
+                        Visit Every Nation Campus ↗
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <!-- PERSONAL ENC PHOTO GALLERY -->
+        <div style="margin-top: 35px;">
+            <h3>My Journey with ENC</h3>
+
+            <p>
+                These photos capture moments, memories, and
+                experiences from my journey with Every Nation Campus.
+            </p>
+
+            <div class="enc-gallery">
+
+                <div class="enc-photo">
+                    <!-- 📸 ENC PHOTO 1 — replace enc1.jpg with your first campus photo -->
+                    <img src="8a616b38-b651-4291-8927-292f42caa171.jpeg" alt="Every Nation Campus photo 1">
+
+                    <div style="padding: 16px; text-align: left;">
+                        <h4 style="color: var(--light-blue); margin-bottom: 7px;">
+                           Brigada Eskwela
+                        </h4>
+                        <p style="font-size: 14px;">
+                           
+                        </p>
+                    </div>
+                </div>
+
+                <div class="enc-photo">
+                    <!-- 📸 ENC PHOTO 2 — replace enc2.jpg with your second campus photo -->
+                    <img src="de89295d-3002-4e98-944c-b4972bb1b0c7.jpeg" alt="Every Nation Campus photo 2">
+
+                    <div style="padding: 16px; text-align: left;">
+                        <h4 style="color: var(--light-blue); margin-bottom: 7px;">
+                            Meet up of Philippines Campus Representatives
+                        </h4>
+                        <p style="font-size: 14px;">
+                            
+                        </p>
+                    </div>
+                </div>
+
+                <div class="enc-photo">
+                    <!-- 📸 ENC PHOTO 3 — replace enc3.jpg with your third campus photo -->
+                    <img src="a0490122-b439-4247-9ccf-5a1a2185a74d.jpeg" alt="Every Nation Campus photo 3">
+
+                    <div style="padding: 16px; text-align: left;">
+                        <h4 style="color: var(--light-blue); margin-bottom: 7px;">
+                          Official Lifegroup held in DBHS
+                        </h4>
+                        <p style="font-size: 14px;">
+                           
+                        </p>
+                    </div>
+                </div>
+
+                <div class="enc-photo">
+                    <!-- 📸 ENC PHOTO 4 — replace enc4.jpg with your fourth campus photo -->
+                    <img src="0b208922-017d-4783-b5f7-6d279298c307.jpeg" alt="Every Nation Campus photo 4">
+
+                    <div style="padding: 16px; text-align: left;">
+                        <h4 style="color: var(--light-blue); margin-bottom: 7px;">
+                            Every Nation Campus Conference at MOA
+                        </h4>
+                        <p style="font-size: 14px;">
+                           
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- L.I.F.E. VALUES -->
+        <div style="margin-top: 35px;">
+            <h3>What Does L.I.F.E. Stand For?</h3>
+
+            <div class="enc-values">
+                <div>
+                    <h4>Leadership</h4>
+                    <p>
+                        Learning to lead responsibly and positively
+                        influence others.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Integrity</h4>
+                    <p>
+                        Practicing honesty, good character, and
+                        strong values in everyday life.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Faith</h4>
+                    <p>
+                        Building a deeper relationship with God
+                        through Jesus Christ.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Excellence</h4>
+                    <p>
+                        Giving our best in our responsibilities,
+                        studies, and daily lives.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERSONAL REFLECTION -->
+        <div style="margin-top: 35px; text-align: left;">
+            <h3>My Personal Reflection</h3>
+
+            <p>
+                Being part of Every Nation Campus is more than
+                being part of a community. It is an opportunity
+                to grow spiritually, learn from others, build
+                meaningful relationships, and understand my
+                purpose in Christ. Through this journey, I am
+                encouraged to grow in faith, develop my character,
+                and become a positive influence on the people
+                around me.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Melvin Ezekiel Catacutan</p>
+    <p>Don Bosco High School | Grade 10 Emerald</p>
+    <p>Growing in Faith. Living with Purpose.</p>
+</footer>
+
+<!-- FLOATING INTERACTIVE FIDGET -->
+<div
+    id="floatingFidget"
+    role="button"
+    tabindex="0"
+    aria-label="Interactive floating fidget"
+    title="Drag me, hover over me, or click me!"
+>
+    <span id="fidgetIcon">✦</span>
+</div>
+
+<div id="fidgetLabel">
+    ✦ Drag me, click me, or watch me move!
+</div>
+
+<script>
+
+/* FLOATING FIDGET ANIMATION */
+
+const fidget = document.getElementById("floatingFidget");
+const icon = document.getElementById("fidgetIcon");
+
+let x = 40;
+let y = 150;
+
+let speedX = 2.1;
+let speedY = 1.7;
+
+let isDragging = false;
+let isHovering = false;
+let isBurst = false;
+let moved = false;
+
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+
+let lastTime = 0;
+
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function getBounds() {
+    return {
+        maxX: Math.max(0, window.innerWidth - fidget.offsetWidth),
+        maxY: Math.max(0, window.innerHeight - fidget.offsetHeight)
+    };
+}
+
+function placeFidget() {
+    const bounds = getBounds();
+
+    x = Math.max(0, Math.min(x, bounds.maxX));
+    y = Math.max(0, Math.min(y, bounds.maxY));
+
+    fidget.style.left = x + "px";
+    fidget.style.top = y + "px";
+}
+
+function animateFidget(timestamp) {
+
+    if (!lastTime) lastTime = timestamp;
+
+    const delta = Math.min(
+        (timestamp - lastTime) / 16.67,
+        2
+    );
+
+    lastTime = timestamp;
+
+    if (!isDragging && !reduceMotion) {
+
+        let movement = isBurst ? 2.5 : 1;
+
+        if (isHovering) {
+            movement *= 0.65;
+        }
+
+        x += speedX * delta * movement;
+        y += speedY * delta * movement;
+
+        const bounds = getBounds();
+
+        if (x <= 0) {
+            x = 0;
+            speedX = Math.abs(speedX);
+        }
+
+        if (x >= bounds.maxX) {
+            x = bounds.maxX;
+            speedX = -Math.abs(speedX);
+        }
+
+        if (y <= 0) {
+            y = 0;
+            speedY = Math.abs(speedY);
+        }
+
+        if (y >= bounds.maxY) {
+            y = bounds.maxY;
+            speedY = -Math.abs(speedY);
+        }
+
+        placeFidget();
+    }
+
+    requestAnimationFrame(animateFidget);
+}
+
+if (reduceMotion) {
+    placeFidget();
+} else {
+    requestAnimationFrame(animateFidget);
+}
+
+/* DRAGGING */
+
+fidget.addEventListener("pointerdown", event => {
+
+    isDragging = true;
+    moved = false;
+
+    const rect = fidget.getBoundingClientRect();
+
+    dragOffsetX = event.clientX - rect.left;
+    dragOffsetY = event.clientY - rect.top;
+
+    fidget.setPointerCapture(event.pointerId);
+});
+
+fidget.addEventListener("pointermove", event => {
+
+    if (!isDragging) return;
+
+    if (
+        Math.abs(event.movementX) +
+        Math.abs(event.movementY) > 2
+    ) {
+        moved = true;
+    }
+
+    x = event.clientX - dragOffsetX;
+    y = event.clientY - dragOffsetY;
+
+    placeFidget();
+});
+
+function stopDragging() {
+    isDragging = false;
+}
+
+fidget.addEventListener("pointerup", stopDragging);
+fidget.addEventListener("pointercancel", stopDragging);
+
+/* HOVER EFFECT */
+
+fidget.addEventListener("pointerenter", () => {
+    isHovering = true;
+});
+
+fidget.addEventListener("pointerleave", () => {
+    isHovering = false;
+});
+
+/* CLICK TO CHANGE SPEED */
+
+fidget.addEventListener("click", () => {
+
+    if (moved) {
+        moved = false;
+        return;
+    }
+
+    isBurst = !isBurst;
+
+    fidget.classList.toggle("burst", isBurst);
+
+    if (isBurst) {
+
+        speedX = speedX >= 0 ? 3.5 : -3.5;
+        speedY = speedY >= 0 ? 3 : -3;
+
+        icon.textContent = "✧";
+
+    } else {
+
+        speedX = speedX >= 0 ? 2.1 : -2.1;
+        speedY = speedY >= 0 ? 1.7 : -1.7;
+
+        icon.textContent = "✦";
+    }
+});
+
+/* KEYBOARD ACCESSIBILITY */
+
+fidget.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+        fidget.click();
+
+    }
+});
+
+window.addEventListener("resize", placeFidget);
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
